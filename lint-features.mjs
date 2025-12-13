@@ -1,5 +1,5 @@
-const glob= require('glob');
-const {execSync} = require('child_process');
+import glob from "glob";
+import { execSync } from "node:child_process";
 
 const files=glob.sync('tests/**/*.feature', {absolute:true});
 
