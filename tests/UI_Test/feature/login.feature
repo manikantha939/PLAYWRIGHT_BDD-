@@ -1,11 +1,11 @@
-@login
+@test
 Feature: Verify login
   Feature Description
 
   Verify user is able to login with valid and invalid credentials
 
   Background: Navigate to eco login page
-@test
+
   Scenario: Verify user is able to login with valid credentials
     Given I navigate to "https://ecommerce-playground.lambdatest.io/"
     And I click on My account
