@@ -1,14 +1,18 @@
-import {test as base } from 'playwright-bdd';
+import { test as base } from 'playwright-bdd';
 import * as Pages from '../page/index';
 import { Page } from '@playwright/test';
 
-type myFixture={
-    logInPage: Pages.LoginPage;
-}
+type myFixture = {
+  logInPage: Pages.LoginPage;
+};
 
-const createTestFunction =<T extends new (page:Page) => InstanceType<T>> (PageClass: T) => 
-    ( {page}: {page:Page}, use: (fixture: InstanceType<T>)=> Promise<void>) =>
-        use(new PageClass(page));
+const createTestFunction =
+  <T extends new (page: Page) => InstanceType<T>>(PageClass: T) =>
+  (
+    { page }: { page: Page },
+    use: (fixture: InstanceType<T>) => Promise<void>
+  ) =>
+    use(new PageClass(page));
 
 // export const test=base.extend<myFixture>({
 //     logInPage: async({page}, use)=>{
@@ -17,6 +21,6 @@ const createTestFunction =<T extends new (page:Page) => InstanceType<T>> (PageCl
 //     }
 // })
 
-export const test=base.extend<myFixture>({
-    logInPage: createTestFunction(Pages.LoginPage)
+export const test = base.extend<myFixture>({
+  logInPage: createTestFunction(Pages.LoginPage),
 });

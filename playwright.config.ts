@@ -13,11 +13,11 @@ import { defineBddConfig } from 'playwright-bdd';
  * See https://playwright.dev/docs/test-configuration.
  */
 
-const testDir=defineBddConfig({
+const testDir = defineBddConfig({
   features: 'tests/UI_Test/feature/login.feature',
   steps: [
     'tests/UI_Test/steps/login.steps.ts',
-    'tests/UI_Test/fixture/fixtures.ts'
+    'tests/UI_Test/fixture/fixtures.ts',
   ],
 });
 
@@ -25,7 +25,7 @@ export default defineConfig({
   testDir,
   timeout: 30 * 1000,
   expect: {
-    timeout: 5000
+    timeout: 5000,
   },
   /* Run tests in files in parallel */
   fullyParallel: false,
