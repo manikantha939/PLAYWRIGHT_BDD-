@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "lint:ts": "eslint \"tests/**/**/*.{ts,js}\"",
-    "lint:feature": "gherkin-lint \"tests/**/**/*.feature\"",
+    "lint:ts": "npx eslint \"tests/**/**/*.{ts,js}\"",
+    "lint:feature": "npx gherkin-lint \"tests/**/**/*.feature\"",
     "lint": "npm run lint:ts && npm run lint:feature",
     "lint:fix": "eslint \"tests/**/*.{ts,js}\" --fix",
     "prepare": "husky",
