@@ -5,7 +5,7 @@ Feature: Verify login
   Verify user is able to login with valid and invalid credentials
 
   Background: Navigate to eco login page
-
+@test
   Scenario: Verify user is able to login with valid credentials
     Given I navigate to "https://ecommerce-playground.lambdatest.io/"
     And I click on My account
@@ -13,7 +13,7 @@ Feature: Verify login
     And I enter password "Test1234"
     When I click on submit button
     Then I should verify url contains "route=account/account"
-@test
+
   Scenario Outline: Verify user is not able login with following "<emailaddress>" and "<password>"
     Given I navigate to "https://ecommerce-playground.lambdatest.io/"
     And I click on My account
